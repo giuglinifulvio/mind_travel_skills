@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIND TRAVEL SKILLS</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;background:#f6f7fb;color:#1f2937;margin:0}
+    .wrap{max-width:1120px;margin:0 auto;padding:24px}
+    .card{background:#fff;border:1px solid #dbe1ea;border-radius:18px;padding:18px;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+    .image-box{border:1px solid #dbe1ea;border-radius:14px;overflow:hidden;background:#f3f4f6}
+    .image-box img{display:block;width:100%;height:auto;max-height:580px;object-fit:contain}
+    .caption{margin-top:8px;font-size:.9rem;color:#6b7280}
+    .option{padding:10px 0;border-top:1px solid #dbe1ea}
+    .option:first-child{border-top:none}
+    .feedback{margin-top:12px;padding:12px;border-radius:12px;border:1px solid #dbe1ea}
+    .ok{background:#f0fdf4;color:#166534}.bad{background:#fef2f2;color:#991b1b}.warn{background:#fffbeb;color:#92400e}
+    button{padding:10px 14px;border:none;border-radius:12px;background:#111827;color:#fff;cursor:pointer}
+    button.secondary{background:#fff;color:#1f2937;border:1px solid #dbe1ea}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .muted{color:#6b7280;font-size:.92rem}
+    input[type=text]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #dbe1ea}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid #dbe1ea;background:#f3f4f6;margin-right:8px;margin-bottom:8px}
+    .subtle{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f8fafc;border:1px solid #e5e7eb}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1 id="courseTitle"></h1>
+    <div class="muted" id="courseDesc"></div>
+    <div style="margin-top:8px;">
+      <span class="pill" id="phaseInfo"></span>
+      <span class="pill" id="blockInfo"></span>
+      <span class="pill" id="stepInfo"></span>
+    </div>
+  </div>
+  <div class="grid">
+    <div><div class="card" id="main"></div></div>
+    <div>
+      <div class="card">
+        <h3>Studente</h3>
+        <input type="text" id="learnerName" placeholder="Nome studente (obbligatorio)">
+      </div>
+      <div class="card">
+        <h3>Storico</h3>
+        <div id="history" class="muted">Nessuna risposta registrata.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const course = {
+  title: "MIND TRAVEL SKILLS",
+  description: "PERCORSI GUIDATI PER IMPARARE A VEDERE",
+  stages: [
+    {
+      id: "s1",
+      title: "Main 1",
+      aspect: "CAP 1_VEDERE LO SPAZIO",
+      main: {
+        image: "immagini/annunciazione_simone_martini.jpg",
+        imageAlt: "Simone Martini, Annunciazione, 1333",
+        question: "In che modo gli elementi sono disposti nello spazio e cosa guida lo sguardo?",
+        options: [
+          "gli elementi sono disposti nello spazio senza un ordine preciso",
+          "gli elementi sono inseriti nello spazio grazie ad un tentativo di costruzione prospettica",
+          "lo sguardo esplora uno spazio materiale e trascendentale al tempo stesso"
+        ],
+        correct: [1, 2]
+      },
+      remedials: [
+        {
+          image: "immagini/annunciazione_simone_martini.jpg",
+          imageAlt: "Simone Martini, Annunciazione, 1333",
+          question: "Osserva bene la composizione: quali elementi sono presenti?",
+          options: [
+            "ci sono due personaggi principali, l'angelo e Maria",
+            "i due personaggi sono rappresentati in due posizioni diverse",
+            "lo sfondo consiste in un fondo oro"
+          ],
+          correct: [0, 1, 2]
+        },
+        {
+          image: "immagini/annunciazione_simone_martini.jpg",
+          imageAlt: "Simone Martini, Annunciazione, 1333",
+          question: "I personaggi stanno comunicando tra loro?",
+          options: [
+            "no perché non si guardano negli occhi",
+            "sì perché l'angelo sta annunciando a Maria la sua futura maternità",
+            "si stanno comunicando in un modo silenzioso e spirituale"
+          ],
+          correct: [1, 2]
+        },
+        {
+          image: "immagini/annunciazione_simone_martini.jpg",
+          imageAlt: "Simone Martini, Annunciazione, 1333",
+          question: "Osserva i due personaggi principali: come sono rappresentati?",
+          options: [
+            "i personaggi sono rappresentati in modo raffinato",
+            "i personaggi sono inseriti in una cornice che presenta un elemento architettonico al centro",
+            "i personaggi sembrano non toccare terra, come se stessero volando"
+          ],
+          correct: [0, 1]
+        }
+      ]
+    },
+    {
+      id: "s2",
+      title: "Main 2",
+      aspect: "CAP 1_VEDERE LO SPAZIO",
+      main: {
+        image: "immagini/annunciazione_piero_della_francesca.jpg",
+        imageAlt: "Piero della Francesca, Annunciazione, 1452",
+        question: "Lo spazio nel quale sono inseriti i personaggi è costruito per essere osservato e abitato?",
+        options: [
+          "sì, tutta la scena è inserita in una architettura",
+          "no, non ci sono dei punti focali su cui converge lo sguardo di chi osserva",
+          "sì, nella composizione ogni elemento occupa un posto preciso nello spazio costruito"
+        ],
+        correct: [0, 2]
+      },
+      remedials: [
+        {
+          image: "immagini/annunciazione_piero_della_francesca.jpg",
+          imageAlt: "Piero della Francesca, Annunciazione, 1452",
+          question: "In che modo l'artista organizza la scena? Osserva l'architettura: colonne, volte, aperture e rapporti geometrici",
+          options: [
+            "l'architettura descritto in modo realistico organizza lo spazio principale",
+            "lo spazio viene espresso in modo simbolico e non costruito",
+            "le figure sono collocate entro una struttura realistica, ricca di particolari"
+          ],
+          correct: [0, 2]
+        },
+        {
+          image: "immagini/annunciazione_piero_della_francesca.jpg",
+          imageAlt: "Piero della Francesca, Annunciazione, 1452",
+          question: "I personaggi sono dentro uno spazio reale o semplicemente appoggiati su un fondo?",
+          options: [
+            "sono inseriti in uno spazio costruito e misurabile",
+            "sono privi di un rapporto concreto con lo spazio intorno a loro",
+            "nella scena lo spazio è descritto in modo schematico e privo di dettagli"
+          ],
+          correct: [0]
+        },
+        {
+          image: "immagini/annunciazione_piero_della_francesca.jpg",
+          imageAlt: "Piero della Francesca, Annunciazione, 1452",
+          question: "Che cosa guida lo sguardo nello spazio dell'opera? Osserva il ritmo architettonico, l'ordine geometrico e la collocazione delle figure",
+          options: [
+            "le strutture architettoniche guidano la lettura dello spazio",
+            "le strutture architettoniche sono semplici decorazioni intorno alla scena principale",
+            "le figure sono disposte nello spazio secondo una concezione gerarchica che altera in modo simbolico le proporzioni reali"
+          ],
+          correct: [0]
+        }
+      ]
+    },
+    {
+      id: "s3",
+      title: "Main 3",
+      aspect: "CAP 1_VEDERE LO SPAZIO",
+      main: {
+        image: "immagini/annunciazione_leonardo.jpg",
+        imageAlt: "Leonardo, Annunciazione, 1475",
+        question: "C’è un centro visivo o una gerarchia tra gli oggetti e le persone?",
+        options: [
+          "non esiste un centro visivo perché i personaggi sono inseriti in un paesaggio",
+          "esiste un preciso rapporto prospettico tra gli oggetti",
+          "tutti gli oggetti sono rappresentati su un unico piano"
+        ],
+        correct: [1]
+      },
+      remedials: [
+        {
+          image: "immagini/annunciazione_leonardo.jpg",
+          imageAlt: "Leonardo, Annunciazione, 1475",
+          question: "Gli oggetti e le figure sembrano organizzati casualmente oppure in relazione tra loro?",
+          options: [
+            "gli elementi sono messi in relazione tra loro dalla costruzione prospettica",
+            "gli elementi sono disposti nella scena in modo caotico ma altamente evocativo",
+            "gli elementi architettonici presenti hanno una funzione di orientare lo sguardo all'interno dello spazio"
+          ],
+          correct: [0, 2]
+        },
+        {
+          image: "immagini/annunciazione_leonardo.jpg",
+          imageAlt: "Leonardo, Annunciazione, 1475",
+          question: "in che modo l'artista descrive il paesaggio e i protagonisti?",
+          options: [
+            "in modo simbolico",
+            "in modo realistico, ricco di dettagli",
+            "paesaggio e protagonisti descritti in modo realistico grazie a colori vivaci e squillanti"
+          ],
+          correct: [1]
+        },
+        {
+          image: "immagini/annunciazione_leonardo.jpg",
+          imageAlt: "Leonardo, Annunciazione, 1475",
+          question: "perché l'artista inserisce nella composizione una porzione di paesaggio lontano ed evanescente?",
+          options: [
+            "per aumentare il senso di realtà attraverso un raffinato espediente prospettico",
+            "per suggerire un senso di lontananza e mistero",
+            "per descrivere un luogo preciso, come fosse una copia dal vero"
+          ],
+          correct: [0, 1]
+        }
+      ]
+    }
+  ]
+};
+
+const state = {
+  learnerName: "",
+  stageIndex: 0,
+  phase: "main",
+  remedialIndex: 0,
+  selected: [],
+  history: [],
+  feedback: null
+};
+
+function currentStage(){ return course.stages[state.stageIndex] || null; }
+function currentPayload(){
+  const s = currentStage();
+  if (!s) return null;
+  if (state.phase === "main") return s.main;
+  if (state.phase === "remedial") return s.remedials[state.remedialIndex] || null;
+  return null;
+}
+function sameSet(a,b){
+  if (a.length !== b.length) return false;
+  const aa=[...a].sort((x,y)=>x-y), bb=[...b].sort((x,y)=>x-y);
+  return aa.every((v,i)=>v===bb[i]);
+}
+function phaseLabel(){
+  if (state.phase === "main") return "Main";
+  if (state.phase === "remedial") return "Remedial";
+  return "Completato";
+}
+function blockLabel(){
+  const s = currentStage();
+  return s ? s.title : "Fine";
+}
+function stepLabel(){
+  const s = currentStage();
+  if (!s) return "";
+  if (state.phase === "main") return "Domanda principale";
+  return "Remedial " + (state.remedialIndex + 1) + " / " + s.remedials.length;
+}
+function exportResults(){
+  if (!state.learnerName.trim()){
+    state.feedback = {kind:"bad", text:"Inserisci il nome dello studente."};
+    render();
+    return;
+  }
+  const data = {
+    courseTitle: course.title,
+    learnerName: state.learnerName.trim(),
+    finished: state.phase === "completed",
+    history: state.history
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "risultati_" + state.learnerName.trim().replace(/\s+/g, "_") + ".json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+function record(success, payload){
+  const s = currentStage();
+  state.history.push({
+    stageTitle: s.title,
+    phase: phaseLabel(),
+    step: stepLabel(),
+    question: payload.question,
+    selected: [...state.selected],
+    correct: [...payload.correct],
+    success,
+    timestamp: new Date().toLocaleString("it-IT")
+  });
+}
+function advanceToNextStage(){
+  if (state.stageIndex >= course.stages.length - 1){
+    state.phase = "completed";
+    return;
+  }
+  state.stageIndex += 1;
+  state.phase = "main";
+  state.remedialIndex = 0;
+}
+function evaluateAnswer(){
+  if (!state.learnerName.trim()){
+    state.feedback = {kind:"bad", text:"Inserisci il nome dello studente."};
+    render();
+    return;
+  }
+  const s = currentStage();
+  const payload = currentPayload();
+  const success = sameSet(state.selected, payload.correct);
+  record(success, payload);
+
+  if (state.phase === "main"){
+    if (success){
+      state.feedback = {kind:"ok", text:"Main superata correttamente. Passi al blocco successivo."};
+      advanceToNextStage();
+    } else {
+      state.phase = "remedial";
+      state.remedialIndex = 0;
+      state.feedback = {kind:"bad", text:"Main non superata: entri nella sequenza dei 3 remedial, che devono essere tutti superati correttamente."};
+    }
+  } else if (state.phase === "remedial"){
+    if (success){
+      if (state.remedialIndex < s.remedials.length - 1){
+        state.remedialIndex += 1;
+        state.feedback = {kind:"ok", text:"Remedial superato correttamente. Passi al remedial successivo."};
+      } else {
+        state.phase = "main";
+        state.remedialIndex = 0;
+        state.feedback = {kind:"ok", text:"Hai superato correttamente tutti e 3 i remedial. Ora torni alla main di questo blocco."};
+      }
+    } else {
+      state.feedback = {kind:"bad", text:"Remedial non superato: resti su questo stesso remedial finché non rispondi correttamente."};
+    }
+  }
+
+  state.selected = [];
+  render();
+}
+function renderHistory(){
+  const h = document.getElementById("history");
+  if (!state.history.length){
+    h.textContent = "Nessuna risposta registrata.";
+    return;
+  }
+  h.innerHTML = state.history.slice().reverse().map(item =>
+    "<div style='margin-bottom:10px;'><strong>" + item.stageTitle + "</strong><br>" +
+    item.phase + " · " + item.step + " · " + (item.success ? "Corretta" : "Errata") +
+    "<br><span class='muted'>" + item.timestamp + "</span></div>"
+  ).join("");
+}
+function render(){
+  document.getElementById("courseTitle").textContent = course.title;
+  document.getElementById("courseDesc").textContent = course.description;
+  document.getElementById("phaseInfo").textContent = "Fase: " + phaseLabel();
+  document.getElementById("blockInfo").textContent = "Blocco: " + blockLabel();
+  document.getElementById("stepInfo").textContent = stepLabel();
+
+  const main = document.getElementById("main");
+
+  if (state.phase === "completed"){
+    main.innerHTML = "<p><strong>Percorso completato.</strong></p><button id='exportBtn'>Esporta risultati</button>";
+    document.getElementById("exportBtn").addEventListener("click", exportResults);
+    renderHistory();
+    return;
+  }
+
+  const payload = currentPayload();
+
+  main.innerHTML =
+    "<div class='image-box'><img src='" + payload.image + "' alt='" + payload.imageAlt + "' onerror='this.style.display=&quot;none&quot;; this.nextElementSibling.style.display=&quot;block&quot;;'><div class='muted' style='display:none;padding:12px;'>Immagine non caricata. Controlla nome e posizione del file.</div></div>" +
+    "<div class='caption'>" + payload.imageAlt + "</div>" +
+    "<div style='margin-top:14px;'><strong>Domanda</strong><div style='margin-top:8px;'>" + payload.question + "</div>" +
+    (payload.helper ? "<div class='subtle muted'><strong>Indizio:</strong> " + payload.helper + "</div>" : "") +
+    (state.phase === "remedial" ? "<div class='subtle muted'><strong>Nota:</strong> devi superare correttamente tutti e 3 i remedial per poter tornare alla main di questo blocco.</div>" : "") +
+    "</div>" +
+    "<div style='margin-top:14px;'>" +
+    payload.options.map((opt, i) =>
+      "<div class='option'><label><input type='checkbox' data-index='" + i + "' " + (state.selected.includes(i) ? "checked" : "") + "> " + (i+1) + ". " + opt + "</label></div>"
+    ).join("") +
+    "</div>" +
+    "<div style='margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;'>" +
+    "<button id='verifyBtn' " + ((state.learnerName.trim() && state.selected.length) ? "" : "disabled") + ">Verifica risposta</button>" +
+    "<button class='secondary' id='exportBtn'>Esporta risultati</button>" +
+    "</div>" +
+    (state.feedback ? "<div class='feedback " + state.feedback.kind + "'>" + state.feedback.text + "</div>" : "");
+
+  document.querySelectorAll("input[type=checkbox][data-index]").forEach(box => {
+    box.addEventListener("change", e => {
+      const i = Number(e.target.dataset.index);
+      if (state.selected.includes(i)) state.selected = state.selected.filter(x => x !== i);
+      else state.selected = [...state.selected, i];
+      render();
+    });
+  });
+
+  document.getElementById("verifyBtn").addEventListener("click", evaluateAnswer);
+  document.getElementById("exportBtn").addEventListener("click", exportResults);
+  renderHistory();
+}
+document.getElementById("learnerName").addEventListener("input", e => { state.learnerName = e.target.value; render(); });
+render();
+</script>
+</body>
+</html>
